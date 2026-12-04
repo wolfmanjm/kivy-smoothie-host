@@ -1096,7 +1096,11 @@ class MainWindow(BoxLayout):
         self.app.sm.current = 'text_editor'
 
     def on_previous(self):
-        if self.app.is_desktop >= 1:
+        if self.app.previous_command:
+            # execute the specified command in the shell
+            subprocess.call(self.app.previous_command, shell=True)
+
+        elif self.app.is_desktop >= 1:
             Window.minimize()
 
     def open_tmc_configurator(self, arg=None):
@@ -1183,6 +1187,7 @@ class SmoothieHost(App):
         self.backlight_path = '/sys/class/backlight/rpi_backlight'
         self.kivy_desktop = Config.getint('kivy', 'desktop') == 1
         self.cont_moving = False
+        self.previous_command = ""
 
     def build_config(self, config):
         config.setdefaults('General', {
@@ -1212,7 +1217,8 @@ class SmoothieHost(App):
             'screen_offset': '0,0',
             'filechooser': 'default',
             'touch_screen': 'false',
-            'use_keypad': 'default'
+            'use_keypad': 'default',
+            'previous_command': ''
         })
         config.setdefaults('Viewer', {
             'slice': "1.0",
@@ -1537,6 +1543,7 @@ class SmoothieHost(App):
         self.safez = self.config.getfloat('Jog', 'safez')
         self.comms = Comms(App.get_running_app(), self.config.getfloat('General', 'report_rate'))
         self.gcode_file = self.config.get('General', 'last_print_file')
+        self.previous_command = self.config.get('UI', 'previous_command')
 
         # see if we want to force the use of the keypad
         t_use_keypad = self.config.get('UI', 'use_keypad')
