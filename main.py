@@ -1715,7 +1715,11 @@ class SmoothieHost(App):
         # print("DOWN key: {}, scancode: {}, codepoint: {}, modifiers: {}".format(key, scancode, codepoint, modifiers))
         global is_alt
 
-        # if already in continuous jog ignore repeats
+        # Let Super (Windows/Command) key combos pass through
+        if 'super' in modifier:
+            return False
+
+            # if already in continuous jog ignore repeats
         if self.cont_jog:
             return True
 
