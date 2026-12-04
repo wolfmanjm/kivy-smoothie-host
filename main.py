@@ -1716,7 +1716,7 @@ class SmoothieHost(App):
         global is_alt
 
         # Let Super (Windows/Command) key combos pass through
-        if 'super' in modifier:
+        if 'super' in modifiers:
             return False
 
             # if already in continuous jog ignore repeats
