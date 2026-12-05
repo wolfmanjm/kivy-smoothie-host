@@ -1511,7 +1511,7 @@ class SmoothieHost(App):
             if not self.is_touch:
                 s = self.config.get('UI', 'screen_size')
                 if s == 'auto':
-                    Window.size = kvlut[self.is_h][1]
+                    Window.size = kvlut[self.is_desktop][1]
                 elif 'x' in s:
                     (w, h) = s.split('x')
                     Window.size = (int(w), int(h))
