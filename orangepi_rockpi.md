@@ -4,7 +4,7 @@ find that smoothie/kivy ends up using llvmpipe and hence is slow.
 I have found that a work around (if the native drivers support the GPU via ES2), is to install 
 [gl4es](https://github.com/ptitSeb/gl4es), and run that using ld library, then kivy will pick up that and use the ES2 drivers to run on the GPU.
 
-This has been tested on a rockpi3 using a MALI GPU and an orangepi zero 3+ using the POWERVR gpu.
+This has been tested on a rock-4c-plus using a MALI GPU and an orangepi zero 3+ and orangepi 4 pro using the POWERVR gpu.
 
 here are quick instructions on how to build and use the gl4es library....
 
